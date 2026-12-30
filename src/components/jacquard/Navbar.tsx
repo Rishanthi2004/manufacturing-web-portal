@@ -36,9 +36,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* JT Monogram Badge + Brand Name */}
         <a href="#top" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 rounded-full bg-neutral-950 border-2 border-amber-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-            <span className="font-display font-bold text-sm tracking-tighter text-amber-400">
-              JT
+          <div className="w-10 h-10 rounded-full bg-[#2F0906] border-2 border-amber-400 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <span className="font-display font-extrabold text-sm tracking-tighter">
+              <span className="text-amber-400">J</span>
+              <span className="text-white">T</span>
             </span>
           </div>
           <div className="leading-tight">
