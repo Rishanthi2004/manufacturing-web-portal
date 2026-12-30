@@ -1,128 +1,63 @@
 "use client";
 
 import React, { useState } from "react";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/components/Hero";
-import { TrustStats } from "@/components/TrustStats";
-import { AboutSection } from "@/components/AboutSection";
-import { ProductCategories } from "@/components/ProductCategories";
-import { FeaturedProducts } from "@/components/FeaturedProducts";
-import { VehicleSearch } from "@/components/VehicleSearch";
-import { BrandsSection } from "@/components/BrandsSection";
-import { WhyChooseUs } from "@/components/WhyChooseUs";
-import { VisualBanner } from "@/components/VisualBanner";
-import { GallerySection } from "@/components/GallerySection";
-import { CustomerReviews } from "@/components/CustomerReviews";
-import { ContactCta } from "@/components/ContactCta";
-import { Footer } from "@/components/Footer";
-import { QuoteModal } from "@/components/QuoteModal";
-import { ProductQuickViewModal } from "@/components/ProductQuickViewModal";
-import { Product } from "@/data/autoData";
+import { Navbar } from "@/components/jacquard/Navbar";
+import { Hero } from "@/components/jacquard/Hero";
+import { JacquardSpotlight } from "@/components/jacquard/JacquardSpotlight";
+import { ProductCatalog } from "@/components/jacquard/ProductCatalog";
+import { MachineGallery } from "@/components/jacquard/MachineGallery";
+import { WhyJacquardTech } from "@/components/jacquard/WhyJacquardTech";
+import { ContactSection } from "@/components/jacquard/ContactSection";
+import { Footer } from "@/components/jacquard/Footer";
+import { JacquardQuoteModal } from "@/components/jacquard/JacquardQuoteModal";
+import { FloatingWhatsApp } from "@/components/jacquard/FloatingWhatsApp";
 
-export default function HomePage() {
-  // Modal & Interactive States
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [quotePrefillProduct, setQuotePrefillProduct] = useState<string>("");
-  const [quotePrefillVehicle, setQuotePrefillVehicle] = useState<any>(undefined);
-  
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
-  const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>("All");
+export default function JacquardTechPage() {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [selectedMachine, setSelectedMachine] = useState<string>("");
 
-  const handleOpenQuote = (productName?: string) => {
-    setQuotePrefillProduct(productName || "");
-    setIsQuoteModalOpen(true);
-  };
-
-  const handleCategorySelect = (categoryName: string) => {
-    setActiveCategoryFilter(categoryName);
-    // Smooth scroll to products section
-    const productsSection = document.getElementById("products");
-    if (productsSection) {
-      productsSection.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const handleVehicleSearchSubmit = (criteria: {
-    vehicleType: string;
-    brand: string;
-    model: string;
-    year: string;
-    category: string;
-  }) => {
-    setQuotePrefillVehicle(criteria);
-    if (criteria.category && criteria.category !== "All Categories") {
-      setActiveCategoryFilter(criteria.category);
-    }
-    // Open Quote Modal with pre-filled vehicle search parameters for an instant custom quote lookup
-    setQuotePrefillProduct(`${criteria.category !== "All Categories" ? criteria.category : "Full Spares Check"} for ${criteria.year} ${criteria.brand} ${criteria.model}`);
-    setIsQuoteModalOpen(true);
+  const handleOpenQuote = (machineName?: string) => {
+    setSelectedMachine(machineName || "");
+    setQuoteOpen(true);
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-brand-cream overflow-x-hidden">
-      {/* 1. NAVBAR */}
-      <Navbar onOpenQuote={() => handleOpenQuote()} />
+    <div className="min-h-screen flex flex-col bg-white text-neutral-950 overflow-x-hidden">
+      {/* 1. Sticky Light Navbar */}
+      <Navbar onOpenQuote={handleOpenQuote} />
 
-      {/* 2. HERO SECTION */}
-      <Hero onOpenQuote={() => handleOpenQuote()} />
+      <main className="flex-1 overflow-x-hidden">
+        {/* 2. Light Hero Section + 3-Card Feature Strip */}
+        <Hero onOpenQuote={handleOpenQuote} />
 
-      {/* 3. TRUST / QUICK STATS */}
-      <TrustStats />
+        {/* 3. Light Model Spotlight Carousel + Dark Weaving Applications Split */}
+        <JacquardSpotlight onOpenQuote={handleOpenQuote} />
 
-      {/* 4. ABOUT / INTRODUCTION */}
-      <AboutSection onOpenQuote={() => handleOpenQuote()} />
+        {/* 4. Light Product Catalog (#machines) */}
+        <ProductCatalog onOpenQuote={handleOpenQuote} />
 
-      {/* 5. PRODUCT CATEGORIES */}
-      <ProductCategories onSelectCategory={handleCategorySelect} />
+        {/* 5. Clean Unobstructed Machine Gallery (#gallery) */}
+        <MachineGallery onOpenQuote={handleOpenQuote} />
 
-      {/* 6. FEATURED PRODUCTS */}
-      <FeaturedProducts
-        onOpenQuote={(productName) => handleOpenQuote(productName)}
-        onQuickView={(product) => setQuickViewProduct(product)}
-        activeCategoryFilter={activeCategoryFilter}
-        setActiveCategoryFilter={setActiveCategoryFilter}
-      />
+        {/* 6. Light Why Jacquard Tech (#about) + Dark Precision Commitment */}
+        <WhyJacquardTech />
 
-      {/* 7. VEHICLE SEARCH SECTION */}
-      <VehicleSearch onSearchSubmit={handleVehicleSearchSubmit} />
+        {/* 7. Light Location, Contacts, Business Hours & Amber Trust Banner (#contact) */}
+        <ContactSection onOpenQuote={handleOpenQuote} />
+      </main>
 
-      {/* 8. BRANDS SECTION */}
-      <BrandsSection />
-
-      {/* 9. WHY CHOOSE US */}
-      <WhyChooseUs />
-
-      {/* 10. AUTOMOTIVE VISUAL BANNER */}
-      <VisualBanner onOpenQuote={() => handleOpenQuote()} />
-
-      {/* 11. GALLERY */}
-      <GallerySection />
-
-      {/* 12. CUSTOMER REVIEWS */}
-      <CustomerReviews />
-
-      {/* 13. CONTACT / ENQUIRY CTA */}
-      <ContactCta onOpenQuote={() => handleOpenQuote()} />
-
-      {/* 14. FOOTER */}
+      {/* 8. Footer */}
       <Footer />
 
-      {/* Interactive Modals */}
-      <QuoteModal
-        isOpen={isQuoteModalOpen}
-        onClose={() => setIsQuoteModalOpen(false)}
-        prefillProduct={quotePrefillProduct}
-        prefillVehicle={quotePrefillVehicle}
+      {/* Interactive Quote Modal */}
+      <JacquardQuoteModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+        prefillMachine={selectedMachine}
       />
 
-      <ProductQuickViewModal
-        product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
-        onEnquire={(name) => {
-          setQuickViewProduct(null);
-          handleOpenQuote(name);
-        }}
-      />
-    </main>
+      {/* Floating WhatsApp Button (Bottom Right) */}
+      <FloatingWhatsApp />
+    </div>
   );
 }

@@ -1,42 +1,41 @@
 import type { Metadata } from "next";
-import { Inter, Barlow_Condensed } from "next/font/google";
+import { Poppins, Montserrat } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
-  weight: ["400", "600", "700", "800", "900"],
+const montserrat = Montserrat({
+  weight: ["500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-barlow-condensed",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Kumar Auto Spares | Quality Auto Spares For Every Drive",
+  title: "JACQUARD TECH | Electronic Jacquard Manufacturers — Sankari, Salem",
   description:
-    "Leading supplier of genuine OEM and high-performance automobile spare parts, engine components, brake assemblies, suspension parts, filters, and automotive accessories.",
+    "Electronic Jacquard Manufacturers in Sankari, Salem District, Tamil Nadu. Precision TYPE - 1 Eight Cam (1536+ Hooks), TYPE - 2 Cam With Chain (960+ Hooks), and TYPE - 3 Gear Drive Systems (640+ Hooks).",
   keywords: [
-    "Auto Spares",
-    "Automobile Spare Parts",
-    "Car Parts Delhi",
-    "Brake Pads",
-    "Engine Components",
-    "Bosch Spares",
-    "Brembo Brakes",
-    "Car Accessories",
-    "Kumar Auto Spares",
+    "Jacquard Tech",
+    "Electronic Jacquard Manufacturers",
+    "Sankari Jacquard",
+    "Salem Electronic Jacquard",
+    "TYPE 1 Eight Cam Drive System",
+    "TYPE 2 Cam With Chain Drive System",
+    "TYPE 3 Gear Drive System",
+    "640 Hooks Jacquard",
+    "1536 Hooks Jacquard",
   ],
-  authors: [{ name: "Kumar Auto Spares" }],
   openGraph: {
-    title: "Kumar Auto Spares | Premium Automobile Spare Parts",
+    title: "JACQUARD TECH | Precision Technology. Proven Performance.",
     description:
-      "Reliable automobile spare parts, components, and accessories for cars, commercial vehicles, and everyday automotive needs.",
+      "Electronic Jacquard Manufacturers in Sankari, Salem. 10+ years of experience and 500+ machines running successfully in the market.",
     type: "website",
-    locale: "en_US",
   },
 };
 
@@ -46,8 +45,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${barlowCondensed.variable} scroll-smooth`}>
-      <body className="bg-brand-cream text-brand-black min-h-screen flex flex-col selection:bg-brand-yellow selection:text-brand-black font-sans">
+    <html
+      lang="en"
+      id="top"
+      className={`${poppins.variable} ${montserrat.variable} scroll-smooth`}
+    >
+      <body className="bg-white text-neutral-950 min-h-screen flex flex-col font-sans antialiased">
         {children}
       </body>
     </html>
